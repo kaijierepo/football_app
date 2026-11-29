@@ -123,9 +123,7 @@ class _PredictPageState extends State<PredictPage> {
           listenable: draft,
           builder: (_, _) => draft.matchCount == 0
               ? const SizedBox.shrink()
-              : _DraftBar(
-                  onTap: () => _openDraftSheet(upcoming),
-                ),
+              : _DraftBar(onTap: () => _openDraftSheet(upcoming)),
         ),
       ],
     );
@@ -144,9 +142,9 @@ class _PredictPageState extends State<PredictPage> {
         matches: {for (final m in matches) m.matchId: m},
         onSaved: () {
           if (!mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('已加入方案，可在「方案」页查看')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('已加入方案，可在「方案」页查看')));
         },
       ),
     );
@@ -624,10 +622,7 @@ class _DraftSheetState extends State<_DraftSheet> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
           const Center(
-            child: Text(
-              '过关方式',
-              style: TextStyle(fontSize: 12, color: muted),
-            ),
+            child: Text('过关方式', style: TextStyle(fontSize: 12, color: muted)),
           ),
           const SizedBox(width: 8),
           for (var m = 1; m <= n; m++)
@@ -636,7 +631,10 @@ class _DraftSheetState extends State<_DraftSheet> {
               child: Center(
                 child: FilterChip(
                   visualDensity: VisualDensity.compact,
-                  label: Text(_unitLabel(m), style: const TextStyle(fontSize: 12)),
+                  label: Text(
+                    _unitLabel(m),
+                    style: const TextStyle(fontSize: 12),
+                  ),
                   selected: _units.contains(m),
                   onSelected: (selected) {
                     final next = Set<int>.of(_units);
@@ -765,8 +763,11 @@ class MatchCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => MatchInfoPage(client: client, match: m))),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => MatchInfoPage(client: client, match: m),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
@@ -788,23 +789,36 @@ class MatchCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                      child: Text(m.homeTeam,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w700))),
+                    child: Text(
+                      m.homeTeam,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8),
-                    child: Text('VS',
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: muted)),
+                    child: Text(
+                      'VS',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: muted,
+                      ),
+                    ),
                   ),
                   Expanded(
-                      child: Text(m.awayTeam,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w700))),
+                    child: Text(
+                      m.awayTeam,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -890,18 +904,24 @@ class MatchCard extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            Text(pickLabel[o.value] ?? o.label,
-                                style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: selected
-                                        ? Colors.white
-                                        : const Color(0xFF17211F))),
+                            Text(
+                              pickLabel[o.value] ?? o.label,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: selected
+                                    ? Colors.white
+                                    : const Color(0xFF17211F),
+                              ),
+                            ),
                             const SizedBox(height: 1),
-                            Text(o.odds.isEmpty ? '-' : o.odds,
-                                style: TextStyle(
-                                    fontSize: 10,
-                                    color: selected ? Colors.white70 : muted)),
+                            Text(
+                              o.odds.isEmpty ? '-' : o.odds,
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: selected ? Colors.white70 : muted,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -925,21 +945,24 @@ class _ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.cloud_off, size: 48, color: muted),
-              const SizedBox(height: 12),
-              Text('加载失败：$message', textAlign: TextAlign.center),
-              const SizedBox(height: 4),
-              const Text('请确认服务端已启动，且在「设置」里填对了服务器地址。',
-                  style: TextStyle(color: muted, fontSize: 12), textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: onRetry, child: const Text('重试')),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.cloud_off, size: 48, color: muted),
+          const SizedBox(height: 12),
+          Text('加载失败：$message', textAlign: TextAlign.center),
+          const SizedBox(height: 4),
+          const Text(
+            '请确认服务端已启动，且在「设置」里填对了服务器地址。',
+            style: TextStyle(color: muted, fontSize: 12),
+            textAlign: TextAlign.center,
           ),
-        ),
-      );
+          const SizedBox(height: 12),
+          FilledButton(onPressed: onRetry, child: const Text('重试')),
+        ],
+      ),
+    ),
+  );
 }

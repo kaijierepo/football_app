@@ -30,7 +30,7 @@ class MatchInfoPage extends StatefulWidget {
 
 class _MatchInfoPageState extends State<MatchInfoPage> {
   static const _marketOrder = [
-    'wdw', 'handicap', 'total_goals', 'correct_score',
+    'wdw', 'handicap', 'total_goals', 'correct_score', 'half_wdw',
   ];
 
   bool _loading = true;
